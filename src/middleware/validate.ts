@@ -1,0 +1,22 @@
+import { Request, Response, NextFunction } from 'express';
+import { check, validationResult } from 'express-validator';
+
+export const validateReg = [
+  check('username')
+    .notEmpty()
+    .withMessage('Username required')
+    .isLength({min: 3, max: 50})
+    .withMessage('Username must be more than 3 characters'),
+  check('password')
+    .notEmpty()
+    .withMessage('Password Required')
+    .isLength({ min: 6})
+    .withMessage('Password must be at least 6 characters'),
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+    next();
+  },
+];
