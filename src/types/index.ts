@@ -45,3 +45,10 @@ export interface TaskParams {
     status?: 'pending' | 'completed';
     due_date?: string;
 }
+
+export interface UpdateTaskReqBody {
+    title?: string;
+    description?: string | null;
+    status?: 'pending' | 'completed';
+    due_date?: string | null;
+}

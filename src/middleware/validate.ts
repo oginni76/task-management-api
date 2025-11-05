@@ -79,3 +79,29 @@ export const validateListTasks = [
     next();
   },
 ];
+
+export const validateUpdateTask = [
+  check('title')
+    .optional()
+    .isLength({ min: 1, max: 255 })
+    .withMessage('Title must be between 1 and 255 characters'),
+  check('description')
+    .optional({ nullable: true })
+    .isLength({ max: 1000 })
+    .withMessage('Description must not exceed 1000 characters'),
+  check('status')
+    .optional()
+    .isIn(['pending', 'completed'])
+    .withMessage('Status must be either "pending" or "completed"'),
+  check('due_date')
+    .optional({ nullable: true })
+    .isISO8601()
+    .withMessage('Due date must be a valid date (YYYY-MM-DD)'),
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+    next();
+  },
+];

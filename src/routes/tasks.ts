@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { createTask, listTask } from "../controllers/taskController";
+import { createTask, listTask, updateTask } from "../controllers/taskController";
 import { authenticateJWT } from "../middleware/auth";
-import { validateCreateTask, validateListTasks } from "../middleware/validate";
+import { validateCreateTask, validateListTasks, validateUpdateTask } from "../middleware/validate";
 
 
 const router = Router();
@@ -9,5 +9,6 @@ const router = Router();
 
 router.post('/', authenticateJWT, validateCreateTask, createTask);
 router.get('/', authenticateJWT, validateListTasks, listTask)
+router.put('/:id', authenticateJWT, validateUpdateTask, updateTask)
 
 export default router;
