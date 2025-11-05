@@ -126,3 +126,35 @@ export const updateTask = async (
     return res.status(500).json({ message: 'Internal server error' });
   }
 };
+
+
+export const deleteTask = async (
+  req: Request<{ id: string }>,
+  res: Response
+) => {
+  try {
+    const taskId = parseInt(req.params.id);
+    if (isNaN(taskId)) {
+      return res.status(400).json({ message: 'Invalid task ID' });
+    }
+
+    const user = req.user as JwtPayload;
+
+    // Check if task exists and belongs to user
+    const [tasks] = await db.query<RowDataPacket[]>(
+      'SELECT id FROM tasks WHERE id = ? AND user_id = ?',
+      [taskId, user.id]
+    );
+    if (tasks.length === 0) {
+      return res.status(404).json({ message: 'Task not found or not authorized' });
+    }
+
+    // Delete task
+    await db.query('DELETE FROM tasks WHERE id = ? AND user_id = ?', [taskId, user.id]);
+
+    return res.status(204).send();
+  } catch (error) {
+    console.error('Task deletion error:', error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+};

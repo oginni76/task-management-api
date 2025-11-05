@@ -105,3 +105,17 @@ export const validateUpdateTask = [
     next();
   },
 ];
+
+
+export const validateDeleteTask = [
+    check('id')
+    .isInt({ min: 1 })
+    .withMessage('Task ID must be positive'),
+    (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+    next();
+  }
+];
