@@ -20,3 +20,19 @@ export const validateReg = [
     next();
   },
 ];
+
+export const validateLogin = [
+  check('username')
+    .notEmpty()
+    .withMessage('Username is required'),
+  check('password')
+    .notEmpty()
+    .withMessage('Password is required'),
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+    next();
+  },
+]
