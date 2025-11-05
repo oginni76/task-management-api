@@ -1,11 +1,13 @@
 import { Router } from "express";
-import { createTask } from "../controllers/taskController";
+import { createTask, listTask } from "../controllers/taskController";
 import { authenticateJWT } from "../middleware/auth";
-import { validateTask } from "../middleware/validate";
+import { validateCreateTask, validateListTasks } from "../middleware/validate";
 
 
 const router = Router();
 
-router.post('/', authenticateJWT, validateTask, createTask,);
+
+router.post('/', authenticateJWT, validateCreateTask, createTask);
+router.get('/', authenticateJWT, validateListTasks, listTask)
 
 export default router;

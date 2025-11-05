@@ -37,7 +37,9 @@ export const validateLogin = [
   },
 ];
 
-export const validateTask = [
+//changed from validateTask in last commit to validateCreateTask
+//cause i added another validate function for listtask
+export const validateCreateTask = [
   check('title')
     .notEmpty()
     .withMessage('Title required')
@@ -58,4 +60,22 @@ export const validateTask = [
     }
     next();
   }
+];
+
+export const validateListTasks = [
+  check('status')
+    .optional()
+    .isIn(['pending', 'completed'])
+    .withMessage('Status must be either "pending" or "completed"'),
+  check('due_date')
+    .optional()
+    .isISO8601()
+    .withMessage('Due date must be a valid date (YYYY-MM-DD)'),
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+    next();
+  },
 ];

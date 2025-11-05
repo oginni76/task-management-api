@@ -1,6 +1,6 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import db from "../config/db";
-import { TaskReqBody, TaskRes, JwtPayload } from "../types";
+import { TaskReqBody, TaskRes, JwtPayload, TaskParams } from "../types";
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 
 export const createTask = async (req: Request<{}, {}, TaskReqBody>, res: Response) => {
@@ -24,5 +24,37 @@ export const createTask = async (req: Request<{}, {}, TaskReqBody>, res: Respons
     } catch (error) {
         console.error('Task create error:', error);
         return res.status(500).json({message: 'Internal server error'})
+    }
+};
+
+//faced an issue here
+//online said query params are the 4th generic parameter
+//so i added an extra {}
+//this also filters for status and duedate
+export const listTask = async(req: Request<{}, {}, {}, TaskParams>, res: Response) => {
+    try {
+        const user = req.user as JwtPayload;
+        const {status, due_date} = req.query;
+
+        let query = 'SELECT id, title, description, status, due_date, created_at, updated_at, user_id FROM tasks WHERE user_id = ?';
+        const params: (string | number)[] = [user.id];
+
+        if (status) {
+            query += ' AND status = ?';
+            params.push(status);
+        }
+        if (due_date) {
+            query += ' AND DATE(due_date) = ?';
+            params.push(due_date);
+        }
+
+        query += ' ORDER BY created_at DESC';
+
+        const [tasks] = await db.query<RowDataPacket[]>(query, params);
+
+        return res.status(200).json(tasks);
+    } catch (error) {
+        console.error('Task listing error:', error);
+        return res.status(500).json({ message: 'Internal server error' });
     }
 };

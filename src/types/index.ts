@@ -40,3 +40,8 @@ export interface TaskRes {
   updated_at: Date;
   user_id: number;
 }
+
+export interface TaskParams {
+    status?: 'pending' | 'completed';
+    due_date?: string;
+}

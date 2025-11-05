@@ -13,9 +13,9 @@ app.use('/api/auth', authRouter);
 app.use('/api/tasks', tasksRouter)
 
 
-app.get('/', (req, res) => {
-    res.send('Hello World');
-});
+// app.get('/', (req, res) => {
+//     res.send('Hello World');
+// });
 
 app.listen(port, () => console.log('Server started')).on(
     'error', (error) => {
