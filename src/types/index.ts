@@ -20,6 +20,23 @@ export interface LoginRes {
 }
 
 export interface JwtPayload {
+    id: number;
+    username: string;
+}
+
+export interface TaskReqBody {
+    title: string;
+    description?: string;
+    due_date?: string;
+}
+
+export interface TaskRes {
   id: number;
-  username: string;
+  title: string;
+  description: string | null;
+  status: 'pending' | 'completed';
+  due_date: Date | null;
+  created_at: Date;
+  updated_at: Date;
+  user_id: number;
 }

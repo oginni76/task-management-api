@@ -1,6 +1,7 @@
-import express, { Application } from 'express';
+import express from 'express';
 import dotenv from 'dotenv';
-import authRouter from './src/routes/auth'
+import authRouter from './src/routes/auth';
+import tasksRouter from './src/routes/tasks'
 
 dotenv.config();
 
@@ -9,6 +10,7 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use('/api/auth', authRouter);
+app.use('/api/tasks', tasksRouter)
 
 
 app.get('/', (req, res) => {
@@ -18,5 +20,4 @@ app.get('/', (req, res) => {
 app.listen(port, () => console.log('Server started')).on(
     'error', (error) => {
         console.error('Server error:', error);
-    }
-)
+    });

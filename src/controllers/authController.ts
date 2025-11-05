@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import bcrypt from 'bcrypt'; 
 import db from "../config/db";
 import * as jwt from 'jsonwebtoken'
-import { RegReqBody, UserRes, LoginReqBody, LoginRes } from "../types/auth";
+import { RegReqBody, UserRes, LoginReqBody, LoginRes } from "../types";
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 
 export const registerUser = async (req: Request<{}, {}, RegReqBody>, res: Response) => {

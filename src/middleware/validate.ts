@@ -35,4 +35,27 @@ export const validateLogin = [
     }
     next();
   },
-]
+];
+
+export const validateTask = [
+  check('title')
+    .notEmpty()
+    .withMessage('Title required')
+    .isLength({max: 255})
+    .withMessage('Title should not exceed 255 characters'),
+  check('description')
+    .optional()
+    .isLength({ max: 1000 })
+    .withMessage('Description must not exceed 1000 characters'),
+  check('due_date')
+    .optional()
+    .isISO8601()
+    .withMessage('Due date must be a valid date (YYYY-MM-DD)'),
+  (req: Request, res: Response, next:NextFunction) => {
+    const errors = validationResult(req);
+    if(!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array()});
+    }
+    next();
+  }
+];
